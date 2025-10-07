@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const education = [
     {
-        institution: "Maharaja Agrasen Institute of Technology",
+        institution: "Maharaja Agrasen Institute of Technology , Delhi",
         course: "B.Tech in Computer Science",
         duration: "2023 - 2027",
         subjects: ["Bachelor of Technology CSE"],
@@ -14,7 +14,7 @@ const education = [
         gradient: "bg-gradient-to-r from-blue-400 via-purple-500 to-pink-600 bg-clip-text text-transparent",
     },
     {
-        institution: "Army Public School Dhaula Kuan",
+        institution: "Army Public School Dhaula Kuan , Delhi",
         course: "High School (Science)",
         duration: "2018 - 2022",
         subjects: "Physics Chemistry Mathematics Computer Science",
@@ -24,18 +24,20 @@ const education = [
 ];
 
 export default function EducationSection() {
-    const [pos , setPos] = useState({x:0 , y:0})
+    const [pos, setPos] = useState({ x: 0, y: 0 })
 
     return (
         <div
-        id="education"
-         onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        setPos({ x, y });
-      }}
-        className="relative min-h-[100dvh] flex-col items-center justify-center  py-4 border-4 rounded-2xl">
+            id="education"
+            onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                setPos({ x, y });
+            }}
+            className="relative min-h-[100dvh] flex-col items-center justify-center  py-4 border-4 rounded-2xl
+             transition-colors duration-300
+            hover:border-l-slate-400 hover:border-l-4">
             <SectionHeader
                 tagText="Education"
                 tagIcon="solar:book-bold"
@@ -44,14 +46,15 @@ export default function EducationSection() {
                 centered={true}
             />
             {/*Cursor Effect*/}
-            <div 
-             className="absolute w-8 h-8 border-4 border-cyan-500 bg-transparent rounded-full pointer-events-none transition-transform duration-75 ease-linear"
-        style={{
-          left: `${pos.x}px`,
-          top: `${pos.y}px`,
-          transform: "translate(-50%, -50%)", // centers it on the cursor
-        }}></div>
-           
+            <div
+                className="absolute w-8 h-8 border-4 border-cyan-500 bg-transparent rounded-full
+                pointer-events-none transition-transform duration-100 ease-in"
+                style={{
+                    left: `${pos.x}px`,
+                    top: `${pos.y}px`,
+                    transform: "translate(-50%, -50%)", // centers it on the cursor
+                }}></div>
+
 
             {/* Subtle Background Pattern */}
             <div className="absolute inset-0 overflow-hidden">
@@ -94,7 +97,7 @@ export default function EducationSection() {
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.8, duration: 0.6 }}
-                                viewport={{once:false}}
+                                viewport={{ once: false }}
                             >
                                 <span className={`${edu.gradient} bg-clip-text text-transparent`}>
                                     {edu.institution}

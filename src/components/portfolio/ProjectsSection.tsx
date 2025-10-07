@@ -99,7 +99,6 @@ export default function ProjectsSection() {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.2 }}
-      viewport={{ once: false }}
       className="mb-16 md:mb-24 lg:mb-32 relative overflow-hidden"
     >
       {/* Enhanced Background Elements */}
@@ -127,7 +126,6 @@ export default function ProjectsSection() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false }}
         className="relative z-10"
       >
         {/* Section Header */}
@@ -146,9 +144,10 @@ export default function ProjectsSection() {
             <motion.div
               key={index}
               variants={itemVariants}
-              whileHover={{ y: -2 }}
+              whileHover={{ y: -4 }}
               transition={{ type: "tween", stiffness: 300 }}
               className="group"
+              viewport={{once:true}}
             >
               <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-2xl md:rounded-3xl border border-white/30 dark:border-gray-700/40 hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-500 overflow-hidden shadow-lg md:shadow-xl hover:shadow-xl md:hover:shadow-2xl">
 
@@ -167,11 +166,11 @@ export default function ProjectsSection() {
                       { icon: "logos:typescript-icon", pos: { bottom: "20%", left: "75%" } },
                       { icon: "logos:nodejs-icon", pos: { top: "25%", right: "15%" } },
                       { icon: "logos:tailwindcss-icon", pos: { bottom: "30%", left: "85%" } },
-                      { icon: "logos:postgresql", pos: { top: "40%", right: "20%" } },
-                      { icon: "simple-icons:langchain", pos: { bottom: "10%", left: "70%" } },
+                      { icon: "logos:mongodb-icon", pos: { top: "40%", right: "20%" } },
+                      { icon: "simple-icons:express", pos: { bottom: "10%", left: "70%" } },
                       { icon: "logos:redis", pos: { top: "20%", right: "25%" } },
                       { icon: "logos:socket-io", pos: { bottom: "25%", left: "90%" } },
-                      { icon: "logos:stripe", pos: { top: "30%", right: "30%" } },
+                      { icon: "logos:docker-icon", pos: { top: "30%", right: "30%" } },
                       { icon: "logos:vercel-icon", pos: { bottom: "15%", left: "65%" } },
                     ].map((item, i) => (
                       <motion.div

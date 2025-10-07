@@ -39,7 +39,7 @@ export default function Portfolio() {
         <ProjectsSection />
 
         {/*Education Section */}
-        {/* <EducationSection/> */}
+        <EducationSection/>
         {/* Footer */}
         <Footer />
       </div>

@@ -152,13 +152,13 @@ export default function OverviewSection() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.5 }}
-              className="relative rounded-3xl p-2 overflow-hidden shadow-2xl border border-white/20 dark:border-gray-700/50 bg-gradient-to-br from-gray-200/30 to-white/10 dark:from-gray-800/40 dark:to-gray-900/30 backdrop-blur-md"
+              className="relative rounded-3xl p-2 overflow-hidden shadow-2xl border border-white/20 dark:border-gray-700/50 bg-gradient-to-br from-gray-200/30 to-white/10 dark:from-gray-800/40 dark:to-gray-900/30 backdrop-blur-sm "
             >
               <img
-                src="/adobenewdp.png" // 🔁 replace with your image path
+                src="/adobenewdp.png"
                 alt="Sourabh Mishra"
                 
-                className="w-full h-full object-cover rounded-3xl"
+                className=" w-full h-full object-cover rounded-3xl "
               />
               {/* Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
